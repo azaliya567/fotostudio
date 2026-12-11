@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши залы — FRAMESPACE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* === БАЗОВЫЕ ПЕРЕМЕННЫЕ === */
+        :root {
+            --color-cream: #FDF9E7;
+            --color-sand: #F3E9D8;
+            --color-caramel: #C89462;
+            --color-text-dark: #383326;
+            --color-text-light: #777263;
+            --color-black: #1A1816;
+            --line: rgba(56, 51, 38, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: .01em;
+            background: var(--color-cream);
+            color: var(--color-text-dark);
+            transition: background-color 0.4s, color 0.4s, font-size 0.3s;
+            line-height: 1.6;
+        }
+
+        body.large-text { font-size: 19px; }
+        body.large-text p { font-size: 19px !important; }
+        body.large-text nav a { font-size: 17px !important; }
+
+        h1, h2, h3, h4, .logo, .footer-logo { font-family: 'Playfair Display', serif; }
+        a { color: inherit; text-decoration: none; }
+
+        /* === ШАПКА (КАК НА ГЛАВНОЙ) === */
+        header {
+            height: 96px;
+            padding: 0 40px;
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid #CBD5E1;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background .4s, border-color .4s;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: 400;
+            letter-spacing: -2px;
+            color: var(--color-text-dark);
+        }
+        .logo-mark { color: var(--color-caramel); }
+
+        nav ul { display: flex; list-style: none; gap: clamp(12px,1.7vw,27px); }
+
+        nav a {
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--color-text-dark);
+            padding-bottom: 4px;
+            position: relative;
+            transition: color .3s;
+        }
+        nav a:not(.active):hover { color: var(--color-caramel); }
+        nav a.active { font-weight: 600; color: var(--color-text-dark); }
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 2px;
+            bottom: 0; left: 0;
+            background-color: var(--color-text-dark);
+            border-radius: 2px;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 14px; }
+
+        .search-box {
+            display: flex; align-items: center;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 24px;
+            padding: 8px 16px;
+            width: 200px;
+            transition: all .35s cubic-bezier(.25,.8,.25,1);
+        }
+        .search-box:focus-within {
+            width: 250px;
+            border-color: var(--color-caramel);
+            box-shadow: 0 0 0 3px rgba(210,156,106,.2);
+        }
+        .search-box input {
+            border: none; background: transparent; outline: none;
+            width: 100%; font-size: 12px; color: var(--color-text-dark);
+        }
+
+        .uiverse-btn {
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--color-black); color: #FFFFFF;
+            padding: 10px 24px; border-radius: 30px;
+            text-decoration: none; font-size: 12px; font-weight: 500;
+            letter-spacing: .4px; z-index: 1;
+            transition: transform .25s ease, box-shadow .25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        }
+        .uiverse-btn::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--color-caramel); z-index: -1;
+            transition: width .35s cubic-bezier(.4,0,.2,1); border-radius: 30px;
+        }
+        .uiverse-btn:hover::before { width: 100%; }
+        .uiverse-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(210,156,106,.35); }
+        .uiverse-btn:active { transform: scale(.96); }
+
+        .theme-switch { position: relative; display: inline-block; width: 50px; height: 26px; cursor: pointer; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #E2E8F0; border-radius: 30px; transition: 0.4s;
+        }
+        .slider::before {
+            content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+            background-color: #FFFFFF; border-radius: 50%;
+            transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+            box-shadow: 0 2px 5px rgba(0,0,0,.2); z-index: 2;
+        }
+        input:checked + .slider { background-color: #3E3A2D; }
+        input:checked + .slider::before { transform: translateX(24px); background-color: var(--color-caramel); }
+
+        .icons { display: flex; align-items: center; gap: 12px; }
+        .icon-btn {
+            background: none; border: 1px solid transparent; width: 34px; height: 34px; border-radius: 50%;
+            font-size: 16px; cursor: pointer; color: var(--color-text-dark); transition: all .3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .icon-btn:hover { background: rgba(210, 156, 106, 0.15); transform: scale(1.1); }
+
+        .menu-toggle {
+            display: none; flex-direction: column; justify-content: center; gap: 5px;
+            width: 38px; height: 38px; border: 1px solid var(--line); background: transparent;
+            padding: 9px; cursor: pointer;
+        }
+        .menu-toggle span {
+            display: block; height: 1px; width: 100%; background: var(--color-text-dark); transition: transform 0.25s;
+        }
+        .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+        .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+
+        /* === ХЛЕБНЫЕ КРОШКИ === */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-light);
+            margin-bottom: 24px;
+            list-style: none;
+            animation: fadeUp 0.6s ease both;
+        }
+        .breadcrumbs li { display: flex; align-items: center; gap: 8px; }
+        .breadcrumbs a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            transition: color 0.3s;
+        }
+        .breadcrumbs a:hover { color: var(--color-caramel); }
+        .breadcrumbs .separator { color: var(--color-text-light); opacity: 0.5; }
+        .breadcrumbs .current { color: var(--color-text-dark); font-weight: 500; }
+        body.dark-theme .breadcrumbs a,
+        body.dark-theme .breadcrumbs .separator { color: #B6AD9D; }
+        body.dark-theme .breadcrumbs .current { color: #F1EBDD; }
+
+        /* === КОНТЕНТ СТРАНИЦЫ "ЗАЛЫ" === */
+        .intro {
+            max-width: 1440px; margin: auto;
+            padding: 140px 60px 55px;
+        }
+        .eyebrow {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--color-caramel); margin-bottom: 22px;
+        }
+        .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--color-caramel); }
+
+        .intro h1 {
+            font-size: clamp(42px, 5vw, 64px); font-weight: 400;
+            line-height: 1.1; letter-spacing: -1px; max-width: 850px;
+        }
+        .intro h1 span { color: var(--color-caramel); font-style: italic; }
+
+        .intro-bottom {
+            display: flex; align-items: flex-end; justify-content: space-between;
+            gap: 30px; margin-top: 30px;
+        }
+        .intro-description {
+            max-width: 430px; font-size: 13px; line-height: 1.9; color: var(--color-text-light);
+        }
+        .intro-number {
+            font-family: 'Playfair Display', serif; font-size: 55px; color: var(--color-caramel);
+        }
+        .intro-number small {
+            font-family: 'Inter', sans-serif; font-size: 10px;
+            color: var(--color-text-light); letter-spacing: 2px;
+        }
+
+        .catalog { max-width: 1440px; margin: auto; padding: 20px 60px 110px; }
+        .catalog-top {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 35px;
+        }
+        .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+        .filter-button {
+            padding: 11px 20px; border: 1px solid var(--line); background: transparent;
+            color: var(--color-text-light); border-radius: 30px; font-size: 11px; transition: 0.3s;
+        }
+        .filter-button:hover, .filter-button.active {
+            background: var(--color-text-dark); color: var(--color-cream); border-color: var(--color-text-dark);
+        }
+
+        .rooms-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 55px 28px;
+        }
+        .room-card { min-width: 0; animation: fadeUp 0.7s ease both; }
+        .room-image {
+            position: relative; width: 100%; aspect-ratio: 1.32 / 1;
+            overflow: hidden; border-radius: 5px; background: var(--color-sand);
+        }
+        .room-image img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+        }
+        .room-card:hover .room-image img { transform: scale(1.045); }
+
+        .room-number {
+            position: absolute; top: 18px; left: 18px; padding: 9px 13px;
+            background: rgba(253, 249, 231, 0.88); backdrop-filter: blur(10px);
+            border-radius: 30px; font-size: 10px; letter-spacing: 1px;
+        }
+        .room-arrow {
+            position: absolute; right: 18px; bottom: 18px; width: 43px; height: 43px;
+            border-radius: 50%; background: var(--color-cream);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; transition: 0.3s;
+        }
+        .room-card:hover .room-arrow {
+            background: var(--color-caramel); color: white; transform: rotate(45deg);
+        }
+
+        .room-info {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 15px; padding-top: 19px;
+        }
+        .room-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(26px, 3vw, 38px);
+            font-weight: 400; margin-bottom: 8px;
+        }
+        .room-description { font-size: 11px; color: var(--color-text-light); letter-spacing: 0.5px; }
+        .room-link {
+            margin-top: 7px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+            white-space: nowrap; border-bottom: 1px solid var(--color-caramel);
+            padding-bottom: 5px; transition: 0.3s;
+        }
+        .room-link:hover { color: var(--color-caramel); }
+
+        .no-results {
+            display: none; text-align: center; padding: 70px 20px;
+            color: var(--color-text-light); font-family: 'Playfair Display', serif; font-size: 25px;
+        }
+
+        .bottom-banner {
+            margin: 0 24px 80px; padding: 70px 30px;
+            background: var(--color-sand); text-align: center; border-radius: 8px;
+        }
+        .bottom-banner .eyebrow { justify-content: center; }
+        .bottom-banner h2 {
+            font-family: 'Playfair Display', serif; font-weight: 400;
+            font-size: clamp(42px, 5vw, 64px); line-height: 1.1; margin-bottom: 18px;
+        }
+        .bottom-banner p {
+            color: var(--color-text-light); font-size: 12px; line-height: 1.8; margin-bottom: 28px;
+        }
+        .banner-button {
+            display: inline-block; background: var(--color-text-dark); color: white;
+            padding: 15px 30px; border-radius: 30px; font-size: 11px; transition: 0.3s;
+        }
+        .banner-button:hover { background: var(--color-caramel); transform: translateY(-3px); }
+
+        /* === ПОДВАЛ (ВСЕГДА СЛЕВА) === */
+        .site-footer {
+            background-color: #EFECE6;
+            padding: 54px 24px 26px;
+            border-top: 1px solid var(--line);
+        }
+        .footer-container, .footer-bottom { max-width: 1260px; margin: 0 auto; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: start;
+            gap: 35px;
+        }
+        .footer-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+        .footer-logo {
+            font-family: 'Playfair Display', serif; font-size: 48px;
+            font-weight: 400; color: var(--color-text-dark); text-decoration: none;
+            line-height: 1; margin-bottom: 4px; letter-spacing: -3px;
+        }
+        .footer-brand-text {
+            font-size: 9px; color: var(--color-text-light);
+            text-transform: uppercase; letter-spacing: .25em;
+        }
+        .footer-nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+        .footer-nav a {
+            text-decoration: none; color: var(--color-text-dark);
+            font-size: 11px; line-height: 1.85; transition: color 0.3s, transform 0.3s;
+            width: fit-content;
+        }
+        .footer-nav a:hover { color: var(--color-caramel); transform: translateX(3px); }
+        
+        .footer-contacts { display: flex; align-items: flex-start; justify-content: flex-end; gap: 32px; }
+        .footer-socials { display: flex; gap: 12px; }
+        .footer-socials a {
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s, color 0.3s; color: var(--color-text-dark);
+        }
+        .footer-socials a:hover { transform: translateY(-3px); color: var(--color-caramel); }
+        .footer-socials svg { width: 20px; height: 20px; }
+        
+        .footer-info { text-align: left; line-height: 1.9; font-size: 11px; color: var(--color-text-dark); }
+        .footer-bottom {
+            border-top: 1px solid var(--line); padding-top: 20px; margin-top: 35px;
+            text-align: center; font-size: 10px; color: var(--color-text-light);
+        }
+
+        /* === ТЕМНАЯ ТЕМА === */
+        body.dark-theme {
+            --color-cream: #211F1B;
+            --color-sand: #29251F;
+            --color-text-dark: #F1EBDD;
+            --color-text-light: #B6AD9D;
+            --line: rgba(241, 235, 221, 0.17);
+            background: #211F1B;
+        }
+        body.dark-theme header {
+            background: rgba(26, 24, 22, 0.9);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+        body.dark-theme nav a, body.dark-theme .logo, body.dark-theme .icon-btn { color: #F1EBDD; }
+        body.dark-theme nav a.active { color: var(--color-caramel); }
+        body.dark-theme nav a.active::after { background-color: var(--color-caramel); }
+        body.dark-theme .search-box {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        body.dark-theme .search-box input { color: #F1EBDD; }
+        body.dark-theme .uiverse-btn { background: #F4EFE9; color: #1A1816; }
+        body.dark-theme .uiverse-btn:hover { color: #FFFFFF; }
+        body.dark-theme .menu-toggle { border-color: rgba(255,255,255,0.15); }
+        body.dark-theme .menu-toggle span { background: #F1EBDD; }
+        body.dark-theme .site-footer { background: #191714; }
+        body.dark-theme .footer-logo, body.dark-theme .footer-nav a, body.dark-theme .footer-info { color: #F1EBDD; }
+        body.dark-theme .footer-bottom, body.dark-theme .footer-brand-text { color: #B6AD9D; }
+        body.dark-theme .footer-socials a { color: #F1EBDD; }
+        body.dark-theme .footer-socials a:hover { color: var(--color-caramel); }
+        body.dark-theme .bottom-banner { background: #29251F; }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 900px) {
+            header { height: 76px; padding: 0 20px; }
+            nav ul { gap: 12px; }
+            nav a { font-size: 9px; }
+            .search-box { display: none; }
+            .header-right { gap: 10px; }
+        }
+        @media (max-width: 850px) {
+            .menu-toggle { display: flex; order: 3; }
+
+            /* Мобильное меню — скрыто, видно только по клику на бургер */
+            nav#main-nav {
+                display: none !important;
+                position: absolute;
+                top: 76px; left: 0; right: 0;
+                background: var(--color-cream);
+                padding: 22px;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 16px 40px rgba(62,58,45,.12);
+                max-height: calc(100vh - 76px);
+                overflow-y: auto;
+                z-index: 99;
+            }
+            nav#main-nav.mobile-open { display: block !important; }
+            nav#main-nav ul { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+            nav#main-nav a { font-size: 12px; padding: 6px 0; }
+
+            .header-right { margin-left: auto; }
+            .header-right > .uiverse-btn { display: none; }
+            
+            .intro, .catalog { padding-left: 22px; padding-right: 22px; }
+            .intro-bottom { flex-direction: column; align-items: flex-start; }
+            .rooms-grid { grid-template-columns: 1fr; gap: 35px; }
+
+            /* Подвал — всё слева */
+            .footer-grid { grid-template-columns: 1fr; text-align: left; gap: 28px; }
+            .footer-logo-wrap { align-items: flex-start; }
+            .footer-nav { align-items: flex-start; }
+            .footer-contacts { flex-direction: column; gap: 16px; justify-content: flex-start; align-items: flex-start; }
+            .footer-info { text-align: left; }
+        }
+        @media (max-width: 600px) {
+            header { height: 70px; padding: 0 18px; }
+            .logo { font-size: 31px; }
+            nav#main-nav { top: 70px; max-height: calc(100vh - 70px); }
+            .intro { padding-top: 110px; }
+            .intro h1 { font-size: 48px; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ШАПКА (КАК НА ГЛАВНОЙ) -->
+    <header>
+        <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="zaly.html" class="active">Залы</a></li>
+                <li><a href="price.html">Цены</a></li>
+                <li><a href="bron.html">Бронирование</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="portfolio.html">Портфолио</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" placeholder="Поиск...">
+            </div>
+            <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+            <div class="icons">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <button id="vision-toggle" class="icon-btn">👁</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <ul class="breadcrumbs">
+            <li><a href="index.html">Главная</a></li>
+            <li><span class="separator">/</span></li>
+            <li class="current">Залы</li>
+        </ul>
+        <h1>Пространство<br>для твоих идей.</h1>
+        <div class="intro-bottom">
+            <p class="intro-description">
+                Шесть уникальных залов, созданных для вдохновения.
+                Каждое пространство имеет собственный характер,
+                атмосферу и возможности для съёмки.
+            </p>
+        </div>
+    </section>
+
+    <!-- ROOMS CATALOG -->
+    <main class="catalog">
+        <div class="catalog-top">
+            <div class="filters">
+                <button class="filter-button active" data-filter="all">Все залы</button>
+                <button class="filter-button" data-filter="light">Светлые</button>
+                <button class="filter-button" data-filter="interior">Интерьерные</button>
+                <button class="filter-button" data-filter="atmosphere">Атмосферные</button>
+            </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid">
+            <!-- 01 БЕЛЫЙ -->
+            <article class="room-card" data-category="light" data-name="белый циклорама светлый">
+                <a href="zaly-beely.html">
+                    <div class="room-image">
+                        <img src="img/зал белый 1.jpg" alt="Зал Белый" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Белый»</h2>
+                        <p class="room-description">40 м² · Циклорама</p>
+                    </div>
+                    <a href="zaly-beely.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+
+            <!-- 02 ЛОФТ -->
+            <article class="room-card" data-category="interior" data-name="лофт кирпич интерьер">
+                <a href="zaly-loft.html">
+                    <div class="room-image">
+                        <img src="img/зал лофт 1.jpg" alt="Зал Лофт" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Лофт»</h2>
+                        <p class="room-description">50 м² · Кирпич</p>
+                    </div>
+                    <a href="zaly-loft.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+
+            <!-- 03 ЖУРНАЛЬНЫЙ -->
+            <article class="room-card" data-category="light" data-name="журнальный арка светлый">
+                <a href="zaly-zhurnal.html">
+                    <div class="room-image">
+                        <img src="img/зал журнальный 1.jpg" alt="Зал Журнальный" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Журнальный»</h2>
+                        <p class="room-description">30 м² · Арка</p>
+                    </div>
+                    <a href="zaly-zhurnal.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+
+            <!-- 04 МИНИМАЛИЗМ -->
+            <article class="room-card" data-category="interior" data-name="минимализм бетон интерьер">
+                <a href="zaly-minimalizm.html">
+                    <div class="room-image">
+                        <img src="img/зал минимализм 1.jpg" alt="Зал Минимализм" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Минимализм»</h2>
+                        <p class="room-description">35 м² · Бетон</p>
+                    </div>
+                    <a href="zaly-minimalizm.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+
+            <!-- 05 ПУДРОВЫЙ -->
+            <article class="room-card" data-category="light" data-name="пудровый текстиль светлый">
+                <a href="zal-pudrovy.html">
+                    <div class="room-image">
+                        <img src="img/зал пудровый 1.png" alt="Зал Пудровый" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Пудровый»</h2>
+                        <p class="room-description">25 м² · Текстиль</p>
+                    </div>
+                    <a href="zal-pudrovy.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+
+            <!-- 06 ГРАНЖ -->
+            <article class="room-card" data-category="atmosphere" data-name="гранж темный атмосфера">
+                <a href="zal-granzh.html">
+                    <div class="room-image">
+                        <img src="img/зал гранж 1.png" alt="Зал Гранж" loading="lazy">
+                        <span class="room-arrow">↗</span>
+                    </div>
+                </a>
+                <div class="room-info">
+                    <div>
+                        <h2 class="room-title">Зал «Гранж»</h2>
+                        <p class="room-description">25 м² · Тёмный интерьер</p>
+                    </div>
+                    <a href="zal-granzh.html" class="room-link">Подробнее ↗</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="no-results" id="noResults">Ничего не найдено</div>
+    </main>
+
+    <!-- ПОДВАЛ (ВСЕГДА СЛЕВА) -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-logo-wrap">
+                    <a href="index.html" class="footer-logo">F</a>
+                    <div class="footer-brand-text">FRAMESPACE</div>
+                </div>
+                <nav class="footer-nav" aria-label="Навигация в подвале">
+                    <a href="index.html">Главная</a>
+                    <a href="zaly.html">Залы</a>
+                    <a href="price.html">Цены</a>
+                    <a href="bron.html">Бронирование</a>
+                    <a href="services.html">Услуги</a>
+                    <a href="portfolio.html">Портфолио</a>
+                    <a href="contacts.html">Контакты</a>
+                </nav>
+                <div class="footer-contacts">
+                    <div class="footer-socials">
+                        <a href="https://max.ru" target="_blank" title="MAX">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </a>
+                        <a href="https://t.me/ваш_никнейм" target="_blank" title="Telegram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </a>
+                        <a href="https://vk.com/ваша_группа" target="_blank" title="ВКонтакте">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+                        </a>
+                    </div>
+                    <div class="footer-info">
+                        <p>+7 (900) 000-00-00</p>
+                        <p>foto.ufa@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Политика конфиденциальности &copy; 2026 Фотостудия FrameSpace.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Мобильная навигация
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const opened = mainNav.classList.toggle('mobile-open');
+                menuToggle.setAttribute('aria-expanded', String(opened));
+            });
+            mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+                mainNav.classList.remove('mobile-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }));
+            document.addEventListener('click', (e) => {
+                if(mainNav.classList.contains('mobile-open') &&
+                   !mainNav.contains(e.target) && !menuToggle.contains(e.target)){
+                    mainNav.classList.remove('mobile-open');
+                    menuToggle.setAttribute('aria-expanded','false');
+                }
+            });
+        }
+
+        // 2. Тема (свитчер)
+        const themeCheckbox = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeCheckbox.checked = true;
+        }
+        themeCheckbox.addEventListener('change', () => {
+            if (themeCheckbox.checked) {
+                document.body.classList.add('dark-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-theme');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // 3. Слабовидящие
+        const visionBtn = document.getElementById('vision-toggle');
+        if (localStorage.getItem('accessibility') === 'on') {
+            document.body.classList.add('large-text');
+        }
+        visionBtn.addEventListener('click', () => {
+            document.body.classList.toggle('large-text');
+            localStorage.setItem('accessibility', document.body.classList.contains('large-text') ? 'on' : 'off');
+        });
+
+        // 4. Фильтрация залов
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const roomCards = document.querySelectorAll('.room-card');
+        const noResults = document.getElementById('noResults');
+        let currentFilter = 'all';
+
+        function filterRooms() {
+            let visibleCount = 0;
+            roomCards.forEach(card => {
+                const category = card.dataset.category;
+                const matchesFilter = currentFilter === 'all' || category === currentFilter;
+
+                if (matchesFilter) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(item => {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-pressed', 'false');
+                });
+                button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
+                currentFilter = button.dataset.filter;
+                filterRooms();
+            });
+        });
+    </script>
+</body>
+</html>

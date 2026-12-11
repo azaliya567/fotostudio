@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Контакты фотостудии FRAMESPACE в Уфе: адрес, телефон, часы работы, форма обратной связи.">
+<title>Контакты — FRAMESPACE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#FDF9E7;
+  --sand:#F8EAD3;
+  --caramel:#D29C6A;
+  --caramel-deep:#A9743F;
+  --ink:#3E3A2D;
+  --muted:#7A7566;
+  --black:#1A1816;
+  --line:rgba(62,58,45,.16);
+  --header-line:#CBD5E1;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px;-webkit-text-size-adjust:100%}
+
+body{
+  font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);
+  line-height:1.6;overflow-x:hidden;
+  transition:background-color .4s var(--ease),color .4s var(--ease),font-size .3s;
+}
+body.dark-theme{
+  --cream:#1A1816;--sand:#25211D;--ink:#F4EFE9;--muted:#A09A95;
+  --caramel:#D8A472;--caramel-deep:#C89462;
+  --line:rgba(244,239,233,.17);--header-line:rgba(255,255,255,.09);
+}
+body.large-text{font-size:19px}
+body.large-text p{font-size:18px!important}
+body.large-text nav a{font-size:15px!important}
+
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+img{display:block;max-width:100%}
+::selection{background:var(--caramel);color:#fff}
+
+*{scrollbar-width:thin;scrollbar-color:var(--caramel) rgba(62,58,45,.08)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:rgba(62,58,45,.06)}
+::-webkit-scrollbar-thumb{background:var(--caramel);border-radius:20px;border:3px solid var(--cream)}
+::-webkit-scrollbar-thumb:hover{background:var(--caramel-deep)}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px;border-radius:4px}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.animate-on-scroll{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.animate-on-scroll.visible{opacity:1;transform:none}
+
+/* ================= ШАПКА ================= */
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:0 40px;height:96px;position:fixed;top:0;left:0;width:100%;z-index:100;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--header-line);transition:background .4s,border-color .4s,box-shadow .3s;
+}
+header.scrolled{box-shadow:0 6px 26px rgba(62,58,45,.08)}
+body.dark-theme header{background:rgba(26,24,22,.9);border-bottom-color:rgba(255,255,255,.08)}
+body.dark-theme header.scrolled{box-shadow:0 6px 26px rgba(0,0,0,.45)}
+
+.logo{font-family:'Playfair Display',serif;font-size:35px;font-weight:400;letter-spacing:-2px;color:var(--ink);flex:none;line-height:1}
+.logo-mark{color:var(--caramel)}
+
+nav ul{display:flex;list-style:none;gap:clamp(10px,1.5vw,24px);align-items:center}
+nav a{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);transition:color .3s;position:relative;padding-bottom:5px;white-space:nowrap;display:block}
+nav a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ink);border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover{color:var(--caramel)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left;background:var(--caramel)}
+nav a.active{font-weight:600}
+nav a.active::after{transform:scaleX(1);background:var(--ink)}
+body.dark-theme nav a.active{color:var(--caramel)}
+body.dark-theme nav a.active::after{background:var(--caramel)}
+
+.header-right{display:flex;align-items:center;gap:14px;flex:none}
+.search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--header-line);border-radius:24px;padding:8px 14px;width:200px;transition:all .35s var(--ease)}
+.search-box:focus-within{width:250px;border-color:var(--caramel);box-shadow:0 0 0 3px rgba(210,156,106,.2)}
+.search-box svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.search-box input{border:none;background:transparent;outline:none;width:100%;font-size:12px;color:var(--ink)}
+.search-box input::placeholder{color:var(--muted)}
+body.dark-theme .search-box{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+body.dark-theme .search-box input{color:#F4EFE9}
+
+.uiverse-btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--black);color:#fff;padding:11px 24px;border-radius:30px;
+  font-size:12px;font-weight:500;letter-spacing:.4px;z-index:1;white-space:nowrap;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.uiverse-btn::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:var(--caramel);z-index:-1;transition:width .38s var(--ease);border-radius:30px}
+.uiverse-btn:hover::before{width:100%}
+.uiverse-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(210,156,106,.35)}
+body.dark-theme .uiverse-btn{background:#F4EFE9;color:#1A1816}
+body.dark-theme .uiverse-btn:hover{color:#fff}
+
+.theme-switch{position:relative;display:inline-block;width:50px;height:26px;cursor:pointer;flex:none}
+.theme-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:#E2E8F0;border-radius:30px;transition:.4s}
+.toggle-track::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .4s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.theme-switch input:checked+.toggle-track{background:#3E3A2D}
+.theme-switch input:checked+.toggle-track::before{transform:translateX(24px);background:var(--caramel)}
+.theme-switch input:focus-visible+.toggle-track{outline:2px solid var(--caramel);outline-offset:3px}
+
+.icons{display:flex;align-items:center;gap:10px}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid transparent;font-size:16px;color:var(--ink);transition:all .3s;display:flex;align-items:center;justify-content:center;flex:none}
+.icon-btn:hover{background:rgba(210,156,106,.16)}
+.icon-btn.on{background:var(--caramel);color:#fff;border-color:var(--caramel)}
+
+.menu-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;border:1px solid var(--line);background:transparent;padding:9px;flex:none}
+.menu-toggle span{display:block;height:1px;width:100%;background:var(--ink);transition:transform .28s var(--ease)}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* ================= HERO ================= */
+.room-hero{padding:150px 40px 80px;position:relative}
+.room-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 420px at 94% -8%,rgba(210,156,106,.14),transparent 62%);
+}
+.container{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;list-style:none;font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-bottom:28px;animation:fadeInUp .6s var(--ease) both}
+.breadcrumbs li{display:flex;align-items:center;gap:9px}
+.breadcrumbs a{color:var(--muted);transition:color .3s}
+.breadcrumbs a:hover{color:var(--caramel)}
+.breadcrumbs .sep{opacity:.45}
+.breadcrumbs .current{color:var(--ink);font-weight:600}
+
+.room-title{font-size:clamp(40px,6vw,72px);margin-bottom:16px;letter-spacing:-2px;line-height:1.04;animation:fadeInUp .8s var(--ease) .12s both}
+.room-title em{color:var(--caramel);font-style:italic}
+
+.hero-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.8;animation:fadeInUp .8s var(--ease) .24s both}
+
+/* ================= КОНТАКТНАЯ ИНФОРМАЦИЯ ================= */
+.contact-info{padding:0 40px 80px}
+.contact-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+.contact-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;
+  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s;
+}
+.contact-card:hover{transform:translateY(-6px);border-color:var(--caramel);box-shadow:0 16px 40px rgba(62,58,45,.1)}
+body.dark-theme .contact-card{background:#25221f}
+
+.contact-icon{
+  width:48px;height:48px;border-radius:14px;background:var(--sand);
+  display:grid;place-items:center;margin-bottom:20px;transition:transform .4s var(--ease);
+}
+.contact-card:hover .contact-icon{transform:rotate(-6deg) scale(1.08)}
+.contact-icon svg{width:22px;height:22px;color:var(--caramel)}
+
+.contact-card h3{font-size:22px;margin-bottom:10px}
+.contact-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:6px}
+.contact-card a{color:var(--ink);transition:color .3s}
+.contact-card a:hover{color:var(--caramel)}
+
+/* ================= КАРТА ================= */
+.map-section{padding:0 40px 80px}
+.map-wrap{
+  max-width:1200px;margin:0 auto;border-radius:24px;overflow:hidden;
+  border:1px solid var(--line);background:var(--sand);
+  display:grid;grid-template-columns:1fr 1.4fr;min-height:480px;
+}
+.map-info{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.map-info .kicker{margin-bottom:18px}
+.map-info h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px;letter-spacing:-1px}
+.map-info h2 em{color:var(--caramel);font-style:italic}
+.map-info p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.map-info .address{font-size:14px;color:var(--ink);font-weight:500;margin-bottom:20px}
+.map-link{
+  display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--caramel);
+  padding-bottom:4px;transition:.3s;width:fit-content;
+}
+.map-link:hover{color:var(--caramel);letter-spacing:.18em}
+.map-link svg{width:14px;height:14px}
+
+.map-frame{position:relative;min-height:480px;background:var(--sand)}
+.map-frame iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.85) contrast(1.05)}
+.map-frame::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(253,249,231,.1) 0%,transparent 30%,transparent 70%,rgba(253,249,231,.18) 100%);
+}
+
+/* ================= ФОРМА ================= */
+.form-section{padding:0 40px 100px}
+.form-wrap{
+  max-width:1200px;margin:0 auto;
+  background:var(--sand);border-radius:28px;padding:64px 56px;
+  display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start;
+  position:relative;overflow:hidden;
+}
+.form-wrap::before{
+  content:'';position:absolute;top:-40%;right:-18%;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,var(--caramel) 0%,transparent 70%);opacity:.14;pointer-events:none;
+}
+.form-wrap > *{position:relative;z-index:1}
+
+.form-heading .kicker{margin-bottom:18px}
+.form-heading h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px;letter-spacing:-1px}
+.form-heading h2 em{color:var(--caramel);font-style:italic}
+.form-heading p{font-size:13px;color:var(--muted);line-height:1.8;max-width:420px}
+.form-heading .contact-line{margin-top:24px;font-size:12px;color:var(--muted)}
+.form-heading .contact-line a{color:var(--ink);border-bottom:1px solid var(--caramel);transition:.3s}
+.form-heading .contact-line a:hover{color:var(--caramel)}
+
+.contact-form{display:grid;gap:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,.6);
+  border-radius:12px;font-size:13px;color:var(--ink);outline:none;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+}
+.form-field textarea{resize:vertical;min-height:120px;font-family:inherit;line-height:1.6}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  border-color:var(--caramel);background:#fff;box-shadow:0 0 0 3px rgba(210,156,106,.15);
+}
+.form-field input.error,.form-field textarea.error{border-color:#c85a5a}
+.form-field .error-text{font-size:10px;color:#c85a5a;display:none}
+.form-field.has-error .error-text{display:block}
+.form-field.has-error input,.form-field.has-error textarea{border-color:#c85a5a}
+
+.form-submit{display:flex;align-items:center;gap:16px;margin-top:6px;flex-wrap:wrap}
+.form-submit .uiverse-btn{padding:14px 32px;font-size:12px}
+.form-consent{font-size:10px;color:var(--muted);line-height:1.6;max-width:320px}
+.form-consent a{color:var(--caramel);border-bottom:1px solid transparent;transition:.3s}
+.form-consent a:hover{border-bottom-color:var(--caramel)}
+
+.form-message{
+  display:none;padding:14px 18px;border-radius:12px;font-size:12px;line-height:1.6;
+  margin-top:8px;
+}
+.form-message.show{display:block;animation:fadeInUp .4s var(--ease)}
+.form-message.success{background:rgba(94,140,97,.12);color:#3d6a40;border:1px solid rgba(94,140,97,.3)}
+.form-message.error{background:rgba(200,90,90,.1);color:#8a3a3a;border:1px solid rgba(200,90,90,.3)}
+body.dark-theme .form-message.success{background:rgba(94,140,97,.18);color:#9ec9a1}
+body.dark-theme .form-message.error{background:rgba(200,90,90,.15);color:#e0a0a0}
+
+/* ================= CTA ================= */
+.cta-section{padding:0 40px 100px}
+.cta-wrap{
+  max-width:1200px;margin:0 auto;text-align:center;
+  background:var(--ink);color:var(--cream);border-radius:28px;padding:72px 40px;
+  position:relative;overflow:hidden;
+}
+body.dark-theme .cta-wrap{background:var(--caramel);color:#1A1816}
+body.dark-theme .cta-wrap h2 em{color:#1A1816}
+body.dark-theme .cta-wrap p{color:rgba(26,24,22,.75)}
+body.dark-theme .cta-wrap .uiverse-btn{background:#1A1816;color:#fff}
+body.dark-theme .cta-wrap .uiverse-btn::before{background:#fff}
+body.dark-theme .cta-wrap .uiverse-btn:hover{color:#1A1816}
+
+.cta-wrap::before{
+  content:'';position:absolute;top:-50%;right:-18%;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,var(--caramel) 0%,transparent 70%);opacity:.28;pointer-events:none;
+}
+.cta-wrap::after{
+  content:'';position:absolute;bottom:-60%;left:-14%;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,var(--caramel-deep) 0%,transparent 72%);opacity:.18;pointer-events:none;
+}
+.cta-wrap > *{position:relative;z-index:1}
+.cta-wrap .kicker{color:var(--caramel);margin-bottom:18px}
+body.dark-theme .cta-wrap .kicker{color:rgba(26,24,22,.7)}
+.cta-wrap h2{font-size:clamp(32px,4.5vw,54px);margin-bottom:18px;letter-spacing:-1px}
+.cta-wrap h2 em{color:var(--caramel);font-style:italic}
+.cta-wrap p{color:rgba(253,249,231,.75);max-width:480px;margin:0 auto 30px;font-size:13px;line-height:1.8}
+body.dark-theme .cta-wrap p{color:rgba(26,24,22,.75)}
+.cta-wrap .uiverse-btn{padding:15px 36px;font-size:12px}
+
+/* ================= ПОДВАЛ (ВСЕГДА СЛЕВА) ================= */
+.site-footer{background:#EFECE6;padding:54px 24px 26px;border-top:1px solid var(--line)}
+body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
+.footer-container,.footer-bottom{max-width:1260px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:35px}
+.footer-logo-wrap{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--ink);line-height:1;margin-bottom:5px;letter-spacing:-3px}
+.footer-brand-text{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.25em}
+.footer-nav{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.footer-nav a{font-size:11px;line-height:1.85;transition:color .3s,transform .3s;width:fit-content}
+.footer-nav a:hover{color:var(--caramel);transform:translateX(3px)}
+.footer-contacts{display:flex;align-items:flex-start;justify-content:flex-end;gap:32px}
+.footer-socials{display:flex;gap:12px}
+.footer-socials a{display:flex;align-items:center;justify-content:center;transition:color .3s,transform .3s}
+.footer-socials a:hover{color:var(--caramel);transform:translateY(-3px)}
+.footer-socials svg{width:20px;height:20px}
+.footer-info{text-align:left;line-height:1.95;font-size:11px}
+.footer-info a{transition:color .3s}
+.footer-info a:hover{color:var(--caramel)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:35px;text-align:center;font-size:10px;color:var(--muted)}
+
+/* ================= АДАПТИВ ================= */
+@media(max-width:1180px){
+  header{padding:0 24px}
+  nav ul{gap:11px}
+  nav a{font-size:10px}
+  .search-box{width:160px}
+  .search-box:focus-within{width:196px}
+}
+
+@media(max-width:1000px){
+  .search-box{display:none}
+  .header-right{gap:10px}
+  nav a{font-size:9px}
+  .contact-grid{grid-template-columns:1fr}
+  .map-wrap{grid-template-columns:1fr}
+  .map-frame{min-height:360px}
+  .form-wrap{grid-template-columns:1fr;gap:40px;padding:48px 36px}
+}
+
+/* === МОБИЛЬНОЕ МЕНЮ — СКРЫТО ПО УМОЛЧАНИЮ === */
+@media(max-width:900px){
+  header{padding:0 20px;height:76px}
+
+  .menu-toggle{display:flex !important;order:3}
+
+  nav#mainNav{
+    display:none !important;
+    position:absolute !important;
+    top:76px !important;
+    left:0 !important;
+    right:0 !important;
+    background:var(--cream) !important;
+    padding:22px !important;
+    border-bottom:1px solid var(--line) !important;
+    box-shadow:0 16px 40px rgba(62,58,45,.12) !important;
+    max-height:calc(100vh - 76px) !important;
+    overflow-y:auto !important;
+    z-index:99 !important;
+  }
+  nav#mainNav.mobile-open{display:block !important}
+  nav#mainNav ul{display:flex !important;flex-direction:column !important;gap:16px !important;align-items:flex-start !important}
+  nav#mainNav a{font-size:12px !important;padding:6px 0 !important}
+
+  .header-right{margin-left:auto}
+  .header-right>.uiverse-btn{display:none}
+
+  .room-hero{padding:112px 22px 62px}
+  .contact-info,.map-section,.form-section,.cta-section{padding-left:22px;padding-right:22px}
+  .map-info{padding:36px 28px}
+  .form-wrap{padding:40px 24px;gap:32px}
+  .form-row{grid-template-columns:1fr}
+  .cta-wrap{padding:56px 28px}
+
+  /* Подвал — всегда слева */
+  .footer-grid{grid-template-columns:1fr !important;text-align:left !important;gap:28px !important}
+  .footer-logo-wrap{align-items:flex-start !important}
+  .footer-nav{align-items:flex-start !important}
+  .footer-contacts{flex-direction:column !important;gap:16px !important;justify-content:flex-start !important;align-items:flex-start !important}
+  .footer-info{text-align:left !important}
+}
+
+@media(max-width:600px){
+  header{height:70px;padding:0 16px}
+  .logo{font-size:31px}
+  nav#mainNav{top:70px !important;max-height:calc(100vh - 70px) !important}
+  .room-hero{padding:98px 18px 52px}
+  .room-title{letter-spacing:-1px}
+  .breadcrumbs{font-size:9px;gap:7px;margin-bottom:22px}
+  .hero-sub{font-size:13px}
+  .contact-info,.map-section,.form-section,.cta-section{padding-left:18px;padding-right:18px}
+  .contact-card{padding:26px 22px}
+  .map-info{padding:30px 22px}
+  .form-wrap{padding:34px 20px;border-radius:22px}
+  .form-heading h2{font-size:32px}
+  .cta-wrap{padding:48px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .animate-on-scroll{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= ШАПКА (ЕДИНАЯ) ================= -->
+<header id="siteHeader">
+  <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
+
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span>
+  </button>
+
+  <nav id="mainNav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="zaly.html">Залы</a></li>
+      <li><a href="price.html">Цены</a></li>
+      <li><a href="bron.html">Бронирование</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="contacts.html" class="active" aria-current="page">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="siteSearch" placeholder="Поиск..." aria-label="Поиск по сайту" autocomplete="off">
+    </div>
+    <a href="bron.html" class="uiverse-btn">Забронировать <span aria-hidden="true">↗</span></a>
+    <div class="icons">
+      <label class="theme-switch" title="Сменить тему">
+        <input type="checkbox" id="themeToggle" aria-label="Тёмная тема">
+        <span class="toggle-track"></span>
+      </label>
+      <button id="visionToggle" class="icon-btn" type="button" aria-label="Режим для слабовидящих" aria-pressed="false" title="Увеличенный текст">👁</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="room-hero">
+  <div class="container">
+
+    <ul class="breadcrumbs" aria-label="Навигационная цепочка">
+      <li><a href="index.html">Главная</a></li>
+      <li><span class="sep" aria-hidden="true">/</span></li>
+      <li class="current" aria-current="page">Контакты</li>
+    </ul>
+
+    <h1 class="room-title">Свяжитесь <em>с нами</em></h1>
+    <p class="hero-sub">Мы всегда на связи — ответим на вопросы, поможем выбрать зал и подскажем лучшее время для съёмки.</p>
+
+  </div>
+</section>
+
+<!-- КОНТАКТНАЯ ИНФОРМАЦИЯ -->
+<section class="contact-info">
+  <div class="contact-grid">
+
+    <div class="contact-card animate-on-scroll">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h3>Адрес студии</h3>
+      <p class="address">г. Уфа, ул. Ленина, 25<br>3 этаж, студия 312</p>
+      <p>Вход со двора, домофон 312</p>
+    </div>
+
+    <div class="contact-card animate-on-scroll">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <h3>Телефон и почта</h3>
+      <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+      <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+      <p style="margin-top:10px;font-size:11px">Отвечаем в течение 15 минут в рабочее время</p>
+    </div>
+
+    <div class="contact-card animate-on-scroll">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>Часы работы</h3>
+      <p>Ежедневно: <strong>9:00 – 21:00</strong></p>
+      <p>Без выходных и праздников</p>
+      <p style="margin-top:10px;font-size:11px">Максимальная длительность съёмки — 6 часов</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- КАРТА -->
+<section class="map-section">
+  <div class="map-wrap animate-on-scroll">
+    <div class="map-info">
+      <p class="kicker">КАК ДОБРАТЬСЯ</p>
+      <h2>Мы в <em>центре Уфы</em></h2>
+      <p class="address">ул. Ленина, 25 · 3 этаж · студия 312</p>
+      <p>5 минут пешком от остановки «Центральный рынок». Рядом бесплатная парковка во дворе.</p>
+      <a href="https://yandex.ru/maps/?text=Уфа+улица+Ленина+25" target="_blank" rel="noopener" class="map-link">
+        Построить маршрут
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://yandex.ru/map-widget/v1/?ll=55.967797%2C54.738777&z=16&pt=55.967797%2C54.738777%2Cpm2rdm"
+        loading="lazy"
+        allowfullscreen
+        title="Карта расположения студии FRAMESPACE"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+<section class="form-section">
+  <div class="form-wrap animate-on-scroll">
+
+    <div class="form-heading">
+      <p class="kicker">НАПИШИТЕ НАМ</p>
+      <h2>Остались <em>вопросы?</em></h2>
+      <p>Расскажите о вашей идее — мы подскажем подходящий зал, время и формат съёмки. Отвечаем в течение 15 минут в рабочее время.</p>
+      <p class="contact-line">Или напишите напрямую: <a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="c-name">Имя *</label>
+          <input id="c-name" type="text" placeholder="Как к вам обращаться?" required>
+          <span class="error-text">Пожалуйста, укажите имя</span>
+        </div>
+        <div class="form-field">
+          <label for="c-phone">Телефон *</label>
+          <input id="c-phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+          <span class="error-text">Укажите корректный телефон</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="c-email">Электронная почта</label>
+          <input id="c-email" type="email" placeholder="name@example.com">
+          <span class="error-text">Проверьте формат email</span>
+        </div>
+        <div class="form-field">
+          <label for="c-topic">Тема обращения</label>
+          <select id="c-topic">
+            <option value="general">Общий вопрос</option>
+            <option value="booking">Бронирование зала</option>
+            <option value="cooperation">Сотрудничество</option>
+            <option value="price">Уточнение цены</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="c-message">Сообщение *</label>
+        <textarea id="c-message" placeholder="Расскажите о вашей идее, желаемой дате и формате съёмки..." required></textarea>
+        <span class="error-text">Напишите хотя бы пару слов</span>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="uiverse-btn">Отправить сообщение <span aria-hidden="true">↗</span></button>
+        <p class="form-consent">Нажимая кнопку, вы соглашаетесь с <a href="rules.html">политикой конфиденциальности</a> и обработкой персональных данных.</p>
+      </div>
+
+      <div id="formMessage" class="form-message" role="status"></div>
+    </form>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-wrap animate-on-scroll">
+    <p class="kicker">ПРИХОДИТЕ В ГОСТИ</p>
+    <h2>Готовы создать <em>вашу историю?</em></h2>
+    <p>Выберите удобное время и зал — администратор подтвердит бронь в течение 15 минут.</p>
+    <a href="bron.html" class="uiverse-btn">Забронировать зал <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- ================= ПОДВАЛ (ЕДИНЫЙ) ================= -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-logo-wrap">
+        <a href="index.html" class="footer-logo">F</a>
+        <div class="footer-brand-text">FRAMESPACE</div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="zaly.html">Залы</a>
+        <a href="price.html">Цены</a>
+        <a href="bron.html">Бронирование</a>
+        <a href="services.html">Услуги</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-contacts">
+        <div class="footer-socials">
+          <a href="https://max.ru" target="_blank" rel="noopener" title="MAX" aria-label="MAX">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+          <a href="https://t.me/ваш_никнейм" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </a>
+          <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1 .723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+          </a>
+        </div>
+        <div class="footer-info">
+          <p><a href="tel:+79000000000">+7 (900) 000-00-00</a></p>
+          <p><a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Политика конфиденциальности &copy; 2026 Фотостудия FrameSpace.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+const body = document.body;
+
+/* Мобильное меню */
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', function(e){
+  e.stopPropagation();
+  const opened = mainNav.classList.toggle('mobile-open');
+  menuToggle.setAttribute('aria-expanded', String(opened));
+});
+mainNav.querySelectorAll('a').forEach(function(l){
+  l.addEventListener('click', function(){
+    mainNav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded','false');
+  });
+});
+document.addEventListener('click', function(e){
+  if(mainNav.classList.contains('mobile-open') && !mainNav.contains(e.target) && !menuToggle.contains(e.target)){
+    mainNav.classList.remove('mobile-open');
+    menuToggle.setAttribute('aria-expanded','false');
+  }
+});
+
+/* Тень шапки */
+const header = document.getElementById('siteHeader');
+function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* Тема */
+const themeToggle = document.getElementById('themeToggle');
+if(localStorage.getItem('theme') === 'dark'){ body.classList.add('dark-theme'); themeToggle.checked = true; }
+themeToggle.addEventListener('change', function(){
+  body.classList.toggle('dark-theme', themeToggle.checked);
+  localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
+});
+
+/* Слабовидящие */
+const visionToggle = document.getElementById('visionToggle');
+function syncVision(){
+  const on = body.classList.contains('large-text');
+  visionToggle.classList.toggle('on', on);
+  visionToggle.setAttribute('aria-pressed', String(on));
+}
+if(localStorage.getItem('accessibility') === 'on') body.classList.add('large-text');
+syncVision();
+visionToggle.addEventListener('click', function(){
+  body.classList.toggle('large-text');
+  localStorage.setItem('accessibility', body.classList.contains('large-text') ? 'on' : 'off');
+  syncVision();
+});
+
+/* Появление блоков */
+const animated = document.querySelectorAll('.animate-on-scroll');
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+    });
+  }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  animated.forEach(function(el){ io.observe(el); });
+} else {
+  animated.forEach(function(el){ el.classList.add('visible'); });
+}
+
+/* Маска телефона */
+const phoneInput = document.getElementById('c-phone');
+phoneInput.addEventListener('input', function(e){
+  let v = e.target.value.replace(/\D/g, '');
+  if(v.startsWith('8')) v = '7' + v.slice(1);
+  if(!v.startsWith('7') && v.length > 0) v = '7' + v;
+  v = v.slice(0, 11);
+  let out = '+7';
+  if(v.length > 1) out += ' (' + v.slice(1, 4);
+  if(v.length >= 4) out += ') ' + v.slice(4, 7);
+  if(v.length >= 7) out += '-' + v.slice(7, 9);
+  if(v.length >= 9) out += '-' + v.slice(9, 11);
+  e.target.value = v.length > 1 ? out : '';
+});
+
+/* Форма */
+const form = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  form.querySelectorAll('.form-field').forEach(function(f){ f.classList.remove('has-error'); });
+  formMessage.classList.remove('show', 'success', 'error');
+
+  const name = document.getElementById('c-name');
+  const phone = document.getElementById('c-phone');
+  const email = document.getElementById('c-email');
+  const topic = document.getElementById('c-topic');
+  const message = document.getElementById('c-message');
+
+  let valid = true;
+  if(!name.value.trim()){ name.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(!phone.value.trim() || phone.value.replace(/\D/g,'').length < 11){ phone.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(email.value && !email.checkValidity()){ email.closest('.form-field').classList.add('has-error'); valid = false; }
+  if(!message.value.trim()){ message.closest('.form-field').classList.add('has-error'); valid = false; }
+
+  if(!valid){
+    formMessage.textContent = 'Пожалуйста, проверьте выделенные поля.';
+    formMessage.classList.add('show', 'error');
+    return;
+  }
+
+  const topicLabels = {
+    general: 'Общий вопрос',
+    booking: 'Бронирование зала',
+    cooperation: 'Сотрудничество',
+    price: 'Уточнение цены',
+    other: 'Другое'
+  };
+
+  const subject = encodeURIComponent('Обращение с сайта FrameSpace: ' + topicLabels[topic.value]);
+  const mailBody = encodeURIComponent(
+    'Обращение с сайта FrameSpace\n\n' +
+    'Тема: ' + topicLabels[topic.value] + '\n\n' +
+    'Имя: ' + name.value.trim() + '\n' +
+    'Телефон: ' + phone.value.trim() + '\n' +
+    'Email: ' + (email.value.trim() || 'не указан') + '\n\n' +
+    'Сообщение:\n' + message.value.trim()
+  );
+
+  window.location.href = 'mailto:foto.ufa@gmail.com?subject=' + subject + '&body=' + mailBody;
+
+  formMessage.textContent = 'Открываем почтовый клиент. Если окно не открылось — напишите нам напрямую на foto.ufa@gmail.com';
+  formMessage.classList.add('show', 'success');
+  form.reset();
+});
+
+/* Поиск */
+const search = document.getElementById('siteSearch');
+search.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    const q = search.value.trim();
+    window.location.href = q ? 'zaly.html?q=' + encodeURIComponent(q) : 'zaly.html';
+  }
+});
+
+})();
+</script>
+
+</body>
+</html>
