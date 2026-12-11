@@ -448,7 +448,7 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
       <h3>Адрес студии</h3>
-      <p class="address">г. Уфа, ул. Ленина, 253 этаж, студия 312</p>
+      <p class="address">г. Уфа, ул. Ленина, 25<br>3 этаж, студия 312</p>
       <p>Вход со двора, домофон 312</p>
     </div>
 
@@ -559,9 +559,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   </div>
 </section>
 
-<!-- CTA -->
-
-
 <!-- ================= ПОДВАЛ (ЕДИНЫЙ) ================= -->
 <footer class="site-footer">
   <div class="footer-container">
@@ -609,7 +606,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
 
 const body = document.body;
 
-/* Мобильное меню */
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 menuToggle.addEventListener('click', function(e){
@@ -630,13 +626,11 @@ document.addEventListener('click', function(e){
   }
 });
 
-/* Тень шапки */
 const header = document.getElementById('siteHeader');
 function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 
-/* Тема */
 const themeToggle = document.getElementById('themeToggle');
 if(localStorage.getItem('theme') === 'dark'){ body.classList.add('dark-theme'); themeToggle.checked = true; }
 themeToggle.addEventListener('change', function(){
@@ -644,7 +638,6 @@ themeToggle.addEventListener('change', function(){
   localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
 });
 
-/* Слабовидящие */
 const visionToggle = document.getElementById('visionToggle');
 function syncVision(){
   const on = body.classList.contains('large-text');
@@ -659,7 +652,6 @@ visionToggle.addEventListener('click', function(){
   syncVision();
 });
 
-/* Появление блоков */
 const animated = document.querySelectorAll('.animate-on-scroll');
 if('IntersectionObserver' in window){
   const io = new IntersectionObserver(function(entries){
@@ -672,7 +664,6 @@ if('IntersectionObserver' in window){
   animated.forEach(function(el){ el.classList.add('visible'); });
 }
 
-/* Маска телефона */
 const phoneInput = document.getElementById('c-phone');
 phoneInput.addEventListener('input', function(e){
   let v = e.target.value.replace(/\D/g, '');
@@ -687,7 +678,6 @@ phoneInput.addEventListener('input', function(e){
   e.target.value = v.length > 1 ? out : '';
 });
 
-/* Форма */
 const form = document.getElementById('contactForm');
 const formMessage = document.getElementById('formMessage');
 
@@ -739,7 +729,6 @@ form.addEventListener('submit', function(e){
   form.reset();
 });
 
-/* Поиск */
 const search = document.getElementById('siteSearch');
 search.addEventListener('keydown', function(e){
   if(e.key === 'Enter'){
