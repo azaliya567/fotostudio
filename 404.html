@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -35,8 +34,6 @@ body {
 
 a { color:inherit; text-decoration:none; }
 
-/* ШАПКА */
-
 header {
     height:96px;
     padding:0 40px;
@@ -52,16 +49,12 @@ header {
     letter-spacing:-2px;
 }
 
-.logo span { color:var(--caramel); }
-
 .header-label {
     font-size:10px;
     text-transform:uppercase;
     letter-spacing:.2em;
     color:var(--muted);
 }
-
-/* ОСНОВНОЙ БЛОК */
 
 main {
     flex:1;
@@ -148,8 +141,6 @@ main {
     color:var(--caramel);
 }
 
-/* ДЕКОРАТИВНЫЙ ЭЛЕМЕНТ */
-
 .decor-circle {
     position:absolute;
     z-index:-1;
@@ -173,8 +164,6 @@ main {
 .decor-circle::before { inset:25px; }
 .decor-circle::after { inset:55px; }
 
-/* ПОДВАЛ */
-
 footer {
     padding:22px 40px;
     border-top:1px solid rgba(56,51,38,.12);
@@ -190,8 +179,6 @@ footer {
     letter-spacing:.18em;
     text-transform:uppercase;
 }
-
-/* АДАПТИВ */
 
 @media(max-width:600px) {
     header { height:76px; padding:0 20px; }
@@ -212,7 +199,7 @@ footer {
 <body>
 
 <header>
-    <a href="index.html" class="logo">F<span>.</span></a>
+    <a href="index.html" class="logo">F</a>
     <span class="header-label">FRAMESPACE · PHOTOSTUDIO</span>
 </header>
 
