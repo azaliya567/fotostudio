@@ -41,8 +41,6 @@ button, input { font: inherit; }
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; }
 ::selection { background: #D8B48E; color: #282319; }
 
-/* ============ ШАПКА (ЕДИНАЯ) ============ */
-
 header {
     height: 96px;
     padding: 0 40px;
@@ -179,8 +177,6 @@ nav a.active::after { transform: scaleX(1); background-color: var(--ink); }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
 
-/* ============ ОСНОВНАЯ КОМПОЗИЦИЯ ============ */
-
 main { padding-top: 96px; }
 
 .container { width: min(1200px, calc(100% - 80px)); margin: auto; }
@@ -189,7 +185,6 @@ main { padding-top: 96px; }
     font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
 }
 
-/* ХЛЕБНЫЕ КРОШКИ */
 .breadcrumbs {
     display: flex; align-items: center; flex-wrap: wrap; gap: 9px; list-style: none;
     font-size: 10px; text-transform: uppercase; letter-spacing: .16em;
@@ -207,7 +202,6 @@ main { padding-top: 96px; }
 .intro-copy { font-size: 14px; line-height: 1.9; color: var(--muted); max-width: 430px; padding-bottom: 7px; }
 .intro-copy strong { color: var(--ink); font-weight: 500; }
 
-/* ФИЛЬТРЫ */
 .service-toolbar {
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
     padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 34px;
@@ -222,7 +216,6 @@ main { padding-top: 96px; }
 .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .result-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
 
-/* КАРТОЧКИ УСЛУГ */
 .services-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 54px 34px; padding-bottom: 110px; }
 .service-card { min-width: 0; transition: opacity .25s, transform .35s; }
 .service-card.is-hidden { display: none; }
@@ -248,7 +241,6 @@ main { padding-top: 96px; }
 .service-price { text-align: right; white-space: nowrap; font-size: 11px; color: var(--muted); padding-top: 4px; }
 .service-price strong { display: block; font: 24px var(--serif); color: var(--ink); }
 
-/* КНОПКИ В КАРТОЧКАХ */
 .service-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
 .text-link {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -260,7 +252,6 @@ main { padding-top: 96px; }
 .text-link span { transition: transform .25s; }
 .text-link:hover span { transform: translate(4px,-3px); }
 
-/* ПОДРОБНОСТИ */
 .details-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
 .details-panel > div { overflow: hidden; }
 .service-card.expanded .details-panel { grid-template-rows: 1fr; }
@@ -269,14 +260,12 @@ main { padding-top: 96px; }
 .details-inner li { margin: 3px 0; }
 .service-card.expanded .text-link .arrow { transform: rotate(45deg); }
 
-/* ИНДИВИДУАЛЬНЫЙ ПРОЕКТ */
 .custom-order { background: var(--sand); padding: 65px 0; margin-bottom: 100px; }
 .custom-inner { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; }
 .custom-inner h2 { font-size: clamp(42px,5vw,64px); line-height: 1.1; margin: 12px 0; }
 .custom-inner h2 em { color: var(--caramel); }
 .custom-inner p { font-size: 13px; color: var(--muted); max-width: 520px; line-height: 1.8; }
 
-/* FAQ */
 .faq-section { padding: 0 0 110px; }
 .faq-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 32px; }
 .faq-heading h2 { font-size: clamp(42px,5vw,64px); line-height: 1.1; }
@@ -297,8 +286,6 @@ main { padding-top: 96px; }
 .faq-answer p { max-width: 700px; padding: 0 40px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .faq-item.open .faq-answer { grid-template-rows: 1fr; }
 .faq-item.open .faq-answer p { padding-bottom: 22px; }
-
-/* ============ ПОДВАЛ (ВСЕГДА СЛЕВА) ============ */
 
 .site-footer {
     background-color: #EFECE6;
@@ -336,8 +323,6 @@ main { padding-top: 96px; }
     text-align: center; font-size: 10px; color: var(--muted);
 }
 
-/* ============ ТЁМНАЯ ТЕМА ============ */
-
 body.dark-theme {
     --cream: #211F1B;
     --sand: #29251F;
@@ -369,17 +354,13 @@ body.dark-theme .footer-socials a { color: #F4EFE9; }
 body.dark-theme .footer-bottom, body.dark-theme .footer-brand-text { color: #B6AD9D; }
 body.dark-theme .footer-socials a:hover, body.dark-theme .footer-nav a:hover { color: var(--caramel); }
 
-/* УВЕЛИЧЕНИЕ ТЕКСТА */
 body.large-text { font-size: 19px; }
 body.large-text p { font-size: 18px !important; }
 body.large-text nav a { font-size: 15px !important; }
 body.large-text .faq-question { font-size: 24px; }
 
-/* АНИМАЦИЯ */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
 .reveal.visible { opacity: 1; transform: none; }
-
-/* ============ АДАПТИВ ============ */
 
 @media(max-width:1180px) {
     header { padding: 0 24px; }
@@ -452,7 +433,6 @@ body.large-text .faq-question { font-size: 24px; }
     .faq-heading p { margin-top: 12px; }
     .faq-question { font-size: 19px; }
 
-    /* Подвал — всегда слева */
     .footer-grid { grid-template-columns: 1fr !important; text-align: left !important; gap: 28px !important; }
     .footer-logo-wrap { align-items: flex-start !important; }
     .footer-nav { align-items: flex-start !important; }
@@ -470,7 +450,6 @@ body.large-text .faq-question { font-size: 24px; }
 
 <body>
 
-<!-- ШАПКА (ЕДИНАЯ) -->
 <header id="siteHeader">
     <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
 
@@ -486,6 +465,7 @@ body.large-text .faq-question { font-size: 24px; }
             <li><a href="bron.html">Бронирование</a></li>
             <li><a href="services.html" class="active" aria-current="page">Услуги</a></li>
             <li><a href="portfolio.html">Портфолио</a></li>
+            <li><a href="team.html">Специалисты</a></li>
             <li><a href="contacts.html">Контакты</a></li>
         </ul>
     </nav>
@@ -703,8 +683,6 @@ body.large-text .faq-question { font-size: 24px; }
         <div>
             <h2>Перед съёмкой</h2>
         </div>
-
-        
     </div>
 
     <div class="faq-list">
@@ -747,7 +725,6 @@ body.large-text .faq-question { font-size: 24px; }
 </section>
 </main>
 
-<!-- ПОДВАЛ (ВСЕГДА СЛЕВА) -->
 <footer class="site-footer">
     <div class="footer-container">
         <div class="footer-grid">
@@ -763,6 +740,7 @@ body.large-text .faq-question { font-size: 24px; }
                 <a href="bron.html">Бронирование</a>
                 <a href="services.html">Услуги</a>
                 <a href="portfolio.html">Портфолио</a>
+                <a href="team.html">Специалисты</a>
                 <a href="contacts.html">Контакты</a>
             </nav>
 
@@ -775,7 +753,7 @@ body.large-text .faq-question { font-size: 24px; }
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                     </a>
                     <a href="https://vk.com/ваша_группа" target="_blank" rel="noopener" title="ВКонтакте" aria-label="ВКонтакте">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1.723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.343 1.264 2.143 1.824.605.423 1.064.33 1.064.33l2.137-.03s1.118-.07.588-.956c-.044-.073-.31-.656-1.593-1.86-1.341-1.257-1.162-1.054.454-3.234.984-1.324 1.378-2.132 1.255-2.478-.117-.329-.836-.242-.836-.242l-2.404.015s-.178-.025-.31.055c-.13.078-.212.263-.212.263s-.38 1.02-.888 1.887c-1.07 1.834-1.498 1.932-1.673 1.819-.415-.269-.311-1.084-.311-1.663 0-1.81.272-2.565-.533-2.76-.267-.064-.463-.106-1.144-.113-.874-.01-1.614.003-2.033.208-.279.137-.495.442-.364.46.162.022.528.1 .723.364.25.34.242 1.106.242 1.106s.143 2.13-.337 2.393c-.33.182-.783-.19-1.756-1.893-.497-.863-.872-1.818-.872-1.818s-.072-.178-.202-.273c-.157-.115-.376-.151-.376-.151l-2.283.015s-.343.01-.469.16c-.112.134-.008.41-.008.41s1.788 4.205 3.813 6.323c1.857 1.94 3.966 1.812 3.966 1.812h.957z"/></svg>
                     </a>
                 </div>
 
@@ -798,7 +776,6 @@ body.large-text .faq-question { font-size: 24px; }
 
 const body = document.body;
 
-/* МОБИЛЬНОЕ МЕНЮ */
 const menuToggle = document.getElementById('menu-toggle');
 const mainNav = document.getElementById('main-nav');
 
@@ -823,13 +800,11 @@ document.addEventListener('click', (e) => {
     }
 });
 
-/* ТЕНЬ ШАПКИ */
 const header = document.getElementById('siteHeader');
 function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 12); }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 
-/* ТЁМНАЯ ТЕМА */
 const themeToggle = document.getElementById('theme-toggle');
 
 if (localStorage.getItem('theme') === 'dark') {
@@ -842,7 +817,6 @@ themeToggle.addEventListener('change', () => {
     localStorage.setItem('theme', themeToggle.checked ? 'dark' : 'light');
 });
 
-/* РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ */
 const visionToggle = document.getElementById('vision-toggle');
 
 function syncVision(){
@@ -859,7 +833,6 @@ visionToggle.addEventListener('click', () => {
     syncVision();
 });
 
-/* ФОЛБЭК ФОТО */
 document.querySelectorAll('.service-visual').forEach(box => {
     const img = box.querySelector('img');
     if(!img) return;
@@ -867,7 +840,6 @@ document.querySelectorAll('.service-visual').forEach(box => {
     if(img.complete && img.naturalWidth === 0) box.classList.add('img-missing');
 });
 
-/* ФИЛЬТРЫ И ПОИСК */
 const cards = [...document.querySelectorAll('.service-card')];
 const filterButtons = [...document.querySelectorAll('.filter-btn')];
 const count = document.getElementById('result-count');
@@ -909,7 +881,6 @@ searchInput.addEventListener('input', e => {
     applyFilter(active.dataset.filter, e.target.value.trim());
 });
 
-/* ПОДРОБНЕЕ */
 document.querySelectorAll('.details-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
         const card = btn.closest('.service-card');
@@ -919,7 +890,6 @@ document.querySelectorAll('.details-toggle').forEach(btn => {
     });
 });
 
-/* FAQ */
 document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {
         const item = btn.closest('.faq-item');
@@ -928,7 +898,6 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     });
 });
 
-/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
