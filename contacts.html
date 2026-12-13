@@ -59,7 +59,6 @@ img{display:block;max-width:100%}
 .animate-on-scroll{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .animate-on-scroll.visible{opacity:1;transform:none}
 
-/* ================= ШАПКА ================= */
 header{
   display:flex;justify-content:space-between;align-items:center;gap:20px;
   padding:0 40px;height:96px;position:fixed;top:0;left:0;width:100%;z-index:100;
@@ -122,7 +121,6 @@ body.dark-theme .uiverse-btn:hover{color:#fff}
 .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
 
-/* ================= HERO ================= */
 .room-hero{padding:150px 40px 80px;position:relative}
 .room-hero::before{
   content:'';position:absolute;inset:0;pointer-events:none;
@@ -142,7 +140,6 @@ body.dark-theme .uiverse-btn:hover{color:#fff}
 
 .hero-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.8;animation:fadeInUp .8s var(--ease) .24s both}
 
-/* ================= КОНТАКТНАЯ ИНФОРМАЦИЯ ================= */
 .contact-info{padding:0 40px 80px}
 .contact-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 
@@ -165,7 +162,6 @@ body.dark-theme .contact-card{background:#25221f}
 .contact-card a{color:var(--ink);transition:color .3s}
 .contact-card a:hover{color:var(--caramel)}
 
-/* ================= КАРТА ================= */
 .map-section{padding:0 40px 80px}
 .map-wrap{
   max-width:1200px;margin:0 auto;border-radius:24px;overflow:hidden;
@@ -193,7 +189,6 @@ body.dark-theme .contact-card{background:#25221f}
   background:linear-gradient(180deg,rgba(253,249,231,.1) 0%,transparent 30%,transparent 70%,rgba(253,249,231,.18) 100%);
 }
 
-/* ================= ФОРМА ================= */
 .form-section{padding:0 40px 100px}
 .form-wrap{
   max-width:1200px;margin:0 auto;
@@ -249,7 +244,6 @@ body.dark-theme .contact-card{background:#25221f}
 body.dark-theme .form-message.success{background:rgba(94,140,97,.18);color:#9ec9a1}
 body.dark-theme .form-message.error{background:rgba(200,90,90,.15);color:#e0a0a0}
 
-/* ================= CTA ================= */
 .cta-section{padding:0 40px 100px}
 .cta-wrap{
   max-width:1200px;margin:0 auto;text-align:center;
@@ -280,7 +274,6 @@ body.dark-theme .cta-wrap .kicker{color:rgba(26,24,22,.7)}
 body.dark-theme .cta-wrap p{color:rgba(26,24,22,.75)}
 .cta-wrap .uiverse-btn{padding:15px 36px;font-size:12px}
 
-/* ================= ПОДВАЛ (ВСЕГДА СЛЕВА) ================= */
 .site-footer{background:#EFECE6;padding:54px 24px 26px;border-top:1px solid var(--line)}
 body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
 .footer-container,.footer-bottom{max-width:1260px;margin:0 auto}
@@ -301,7 +294,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
 .footer-info a:hover{color:var(--caramel)}
 .footer-bottom{border-top:1px solid var(--line);padding-top:20px;margin-top:35px;text-align:center;font-size:10px;color:var(--muted)}
 
-/* ================= АДАПТИВ ================= */
 @media(max-width:1180px){
   header{padding:0 24px}
   nav ul{gap:11px}
@@ -320,7 +312,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   .form-wrap{grid-template-columns:1fr;gap:40px;padding:48px 36px}
 }
 
-/* === МОБИЛЬНОЕ МЕНЮ — СКРЫТО ПО УМОЛЧАНИЮ === */
 @media(max-width:900px){
   header{padding:0 20px;height:76px}
 
@@ -354,7 +345,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   .form-row{grid-template-columns:1fr}
   .cta-wrap{padding:56px 28px}
 
-  /* Подвал — всегда слева */
   .footer-grid{grid-template-columns:1fr !important;text-align:left !important;gap:28px !important}
   .footer-logo-wrap{align-items:flex-start !important}
   .footer-nav{align-items:flex-start !important}
@@ -387,7 +377,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
 
 <body>
 
-<!-- ================= ШАПКА (ЕДИНАЯ) ================= -->
 <header id="siteHeader">
   <a href="index.html" class="logo" aria-label="FrameSpace — главная">F</a>
 
@@ -403,6 +392,7 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
       <li><a href="bron.html">Бронирование</a></li>
       <li><a href="services.html">Услуги</a></li>
       <li><a href="portfolio.html">Портфолио</a></li>
+      <li><a href="team.html">Специалисты</a></li>
       <li><a href="contacts.html" class="active" aria-current="page">Контакты</a></li>
     </ul>
   </nav>
@@ -423,7 +413,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   </div>
 </header>
 
-<!-- ================= КОНТАКТЫ ================= -->
 <section class="room-hero">
   <div class="container">
 
@@ -433,13 +422,12 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
       <li class="current" aria-current="page">Контакты</li>
     </ul>
 
-    <h1 class="room-title"> Свяжитесь с нами </h1>
+    <h1 class="room-title">Свяжитесь с нами</h1>
     <p class="hero-sub">Мы всегда на связи — ответим на вопросы, поможем выбрать зал и подскажем лучшее время для съёмки.</p>
 
   </div>
 </section>
 
-<!-- КОНТАКТНАЯ ИНФОРМАЦИЯ -->
 <section class="contact-info">
   <div class="contact-grid">
 
@@ -475,11 +463,10 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   </div>
 </section>
 
-<!-- КАРТА -->
 <section class="map-section">
   <div class="map-wrap animate-on-scroll">
     <div class="map-info">
-      <h2>Мы в  Уфе</h2>
+      <h2>Мы в <em>Уфе</em></h2>
       <p class="address">ул. Ленина, 25 · 3 этаж · студия 312</p>
       <p>5 минут пешком от остановки «Центральный рынок».</p>
       <a href="https://yandex.ru/maps/?text=Уфа+улица+Ленина+25" target="_blank" rel="noopener" class="map-link">
@@ -499,13 +486,12 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   </div>
 </section>
 
-<!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
 <section class="form-section">
   <div class="form-wrap animate-on-scroll">
 
     <div class="form-heading">
       <p class="kicker">НАПИШИТЕ НАМ</p>
-      <h2>Остались вопросы?</h2>
+      <h2>Остались <em>вопросы?</em></h2>
       <p>Расскажите о вашей идее — мы подскажем подходящий зал, время и формат съёмки. Отвечаем в течение 15 минут в рабочее время.</p>
       <p class="contact-line">Или напишите напрямую: <a href="mailto:foto.ufa@gmail.com">foto.ufa@gmail.com</a></p>
     </div>
@@ -559,7 +545,6 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
   </div>
 </section>
 
-<!-- ================= ПОДВАЛ (ЕДИНЫЙ) ================= -->
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-grid">
@@ -574,6 +559,7 @@ body.dark-theme .site-footer{background:#161412;border-top-color:#33302D}
         <a href="bron.html">Бронирование</a>
         <a href="services.html">Услуги</a>
         <a href="portfolio.html">Портфолио</a>
+        <a href="team.html">Специалисты</a>
         <a href="contacts.html">Контакты</a>
       </nav>
       <div class="footer-contacts">
