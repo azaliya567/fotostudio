@@ -214,7 +214,6 @@
         .stat-card:hover::after { left: 150%; }
         .stat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(210, 156, 106, 0.2); background: rgba(255, 255, 255, 0.96); border-color: var(--color-caramel); }
         
-        /* ИСПРАВЛЕНО: Добавлено white-space: nowrap, чтобы текст не переносился */
         .stat-card h3 { 
             font-size: 52px; 
             margin-bottom: 12px; 
@@ -367,7 +366,6 @@
             .about-text h2 { font-size: 40px; }
             .stats-grid { gap: 16px; }
             .stat-card { padding: 24px 20px; }
-            /* ИСПРАВЛЕНО: Уменьшен размер шрифта для мобильных, чтобы ничего не вылезало */
             .stat-card h3 { font-size: 30px; white-space: nowrap; } 
             .process-img { height: 200px; min-height: 200px; max-height: 200px; }
         }
@@ -385,12 +383,13 @@
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
         <nav id="main-nav" aria-label="Основная навигация">
             <ul>
-                <li><a href="index.html" class="active" aria-current="page">Главная</a></li>
+                <li><a href="index.html">Главная</a></li>
                 <li><a href="zaly.html">Залы</a></li>
                 <li><a href="price.html">Цены</a></li>
                 <li><a href="bron.html">Бронирование</a></li>
                 <li><a href="services.html">Услуги</a></li>
                 <li><a href="portfolio.html">Портфолио</a></li>
+                <li><a href="team.html">Специалисты</a></li>
                 <li><a href="contacts.html">Контакты</a></li>
             </ul>
         </nav>
@@ -522,6 +521,7 @@
                     <a href="bron.html">Бронирование</a>
                     <a href="services.html">Услуги</a>
                     <a href="portfolio.html">Портфолио</a>
+                    <a href="team.html">Специалисты</a>
                     <a href="contacts.html">Контакты</a>
                 </nav>
 
